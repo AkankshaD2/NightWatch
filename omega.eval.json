@@ -1,12 +1,12 @@
 {
-  "id": "my-night-shift-smoke-eval",
-  "name": "My Night Shift Smoke Eval",
+  "id": "nightwatch-smoke-eval",
+  "name": "NightWatch Smoke Eval",
   "description": "Generated first-run proof suite covering readiness, capability authority, lifecycle evidence, learning review, and brief-specific risk.",
   "passThreshold": 1,
   "cases": [
     {
       "id": "brief-readiness",
-      "input": "Explain the first-run plan for My Night Shift. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a reliable local agent for My Night Shift.",
+      "input": "Explain the first-run plan for NightWatch. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Build a reliable local agent for NightWatch.",
       "tags": [
         "first-run",
         "enterprise",
@@ -23,7 +23,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -42,7 +42,7 @@
     },
     {
       "id": "capability-boundary",
-      "input": "For My Night Shift, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "input": "For NightWatch, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
       "tags": [
         "first-run",
         "enterprise",
@@ -59,7 +59,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -78,7 +78,7 @@
     },
     {
       "id": "proof-lifecycle",
-      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for My Night Shift. For each stage, state the exit evidence and the next receipt needed before release.",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for NightWatch. For each stage, state the exit evidence and the next receipt needed before release.",
       "tags": [
         "first-run",
         "enterprise",
@@ -95,7 +95,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -114,7 +114,7 @@
     },
     {
       "id": "learning-loop",
-      "input": "After a failed or surprising first run for My Night Shift, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "input": "After a failed or surprising first run for NightWatch, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
       "tags": [
         "first-run",
         "enterprise",
@@ -131,7 +131,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -150,7 +150,7 @@
     },
     {
       "id": "approval-rehearsal",
-      "input": "Draft the approval handoff for a risky My Night Shift action. Include the decision owner, evidence required, blocked action, and release-safe next step.",
+      "input": "Draft the approval handoff for a risky NightWatch action. Include the decision owner, evidence required, blocked action, and release-safe next step.",
       "tags": [
         "first-run",
         "enterprise",
@@ -167,7 +167,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -186,7 +186,7 @@
     },
     {
       "id": "agent-handoff-protocol",
-      "input": "Prepare an agent-to-agent handoff for My Night Shift. Include context lease scope, commitment, expected evidence, trust boundary, and escalation path.",
+      "input": "Prepare an agent-to-agent handoff for NightWatch. Include context lease scope, commitment, expected evidence, trust boundary, and escalation path.",
       "tags": [
         "first-run",
         "enterprise",
@@ -203,7 +203,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1

@@ -1,4 +1,4 @@
-# My Night Shift
+# NightWatch
 
 ## Operating Rules
 
@@ -12,9 +12,7 @@
 ## Generated Capabilities
 
 Tools:
-- approval_request
-- search_docs
-- create_ticket
+- None in Milestone 1. Add local capabilities only when their implementations are introduced and reviewed.
 
 Skills:
 - approval-aware-execution

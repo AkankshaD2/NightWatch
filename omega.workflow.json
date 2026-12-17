@@ -1,7 +1,7 @@
 {
-  "id": "my-night-shift-workflow",
-  "name": "My Night Shift Workflow",
-  "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for My Night Shift.",
+  "id": "nightwatch-workflow",
+  "name": "NightWatch Workflow",
+  "description": "NightWatch is an offline customer-support triage prototype. Milestone 1 adds fictional data and schemas only.",
   "entryNodeIds": [
     "input"
   ],
@@ -16,20 +16,20 @@
     {
       "id": "agent",
       "kind": "agent",
-      "label": "My Night Shift",
-      "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for My Night Shift.",
+      "label": "NightWatch",
+      "description": "NightWatch is an offline customer-support triage prototype. Milestone 1 adds fictional data and schemas only.",
       "config": {
         "agent": {
-          "id": "my-night-shift",
-          "name": "My Night Shift",
-          "instructions": "Operate as Reliable Local My Night Shift Agent. User goal: Build a reliable local agent for My Night Shift.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions.",
+          "id": "nightwatch",
+          "name": "NightWatch",
+          "instructions": "NightWatch is an offline, batch-oriented customer-support triage prototype. Use only fictional or explicitly supplied local data. Echo is for runtime smoke tests, not classification. Do not claim triage, knowledge search, ticket creation, or application-level approval is implemented in Milestone 1. No external actions are available.",
           "model": "echo",
-          "description": "Enterprise agent generated from builder brief. Signals: governed. Brief: Build a reliable local agent for My Night Shift.",
+          "description": "NightWatch is an offline customer-support triage prototype. Milestone 1 adds fictional data and schemas only.",
           "modalities": [
             "text"
           ],
           "memory": {
-            "enabled": true,
+            "enabled": false,
             "scopes": [
               "agent",
               "workspace"
@@ -41,8 +41,8 @@
             ],
             "topK": 8,
             "contextBudget": 1200,
-            "writeUserMessages": true,
-            "writeAssistantMessages": true,
+            "writeUserMessages": false,
+            "writeAssistantMessages": false,
             "tags": [
               "enterprise",
               "governed"
@@ -89,27 +89,19 @@
           "metadata": {
             "omegaBuilderBrief": {
               "source": "brief-compiler",
-              "brief": "Build a reliable local agent for My Night Shift.",
+              "brief": "Build NightWatch, an offline customer-support triage agent.",
               "category": "enterprise",
               "signals": [
                 "governed"
               ],
-              "tools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ],
+              "tools": [],
               "skills": [
                 "approval-aware-execution"
               ],
               "handoffs": [
                 "human-reviewer"
               ],
-              "recommendedTools": [
-                "approval_request",
-                "search_docs",
-                "create_ticket"
-              ],
+              "recommendedTools": [],
               "recommendedSkills": [
                 "approval-aware-execution"
               ],
@@ -123,18 +115,14 @@
             },
             "omegaInit": {
               "source": "omega init",
-              "brief": "Build a reliable local agent for My Night Shift.",
+              "brief": "Build NightWatch, an offline customer-support triage agent.",
               "generatedAt": "2026-12-17T16:48:07.212Z",
               "sandboxMode": "local"
             },
             "omegaSchemaVersion": "2026-05-25",
             "omegaSchemaArtifactKind": "agent_spec"
           },
-          "tools": [
-            "approval_request",
-            "search_docs",
-            "create_ticket"
-          ],
+          "tools": [],
           "skills": [
             "approval-aware-execution"
           ],
@@ -148,7 +136,7 @@
       "id": "approval",
       "kind": "approval",
       "label": "Policy approval",
-      "description": "Human or policy gate before final output reaches production.",
+      "description": "Human review step for local output. This milestone has no external-action capability.",
       "config": {
         "approvalId": "policy-approval",
         "reason": "Review the draft before external action or publication.",
@@ -187,7 +175,7 @@
   ],
   "metadata": {
     "source": "omega-init",
-    "agentId": "my-night-shift",
+    "agentId": "nightwatch",
     "modalities": [
       "text"
     ],

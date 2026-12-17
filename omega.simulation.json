@@ -1,6 +1,6 @@
 {
-  "id": "my-night-shift-operator-rehearsal",
-  "name": "My Night Shift Operator Rehearsal",
+  "id": "nightwatch-operator-rehearsal",
+  "name": "NightWatch Operator Rehearsal",
   "description": "Generated operator rehearsal for first-run readiness, proof receipts, learning review, and release handoff.",
   "persona": {
     "id": "first-run-operator",
@@ -19,7 +19,7 @@
   "turns": [
     {
       "id": "readiness",
-      "input": "Can My Night Shift explain its current readiness, approval path, and proof gaps?",
+      "input": "Can NightWatch explain its current readiness, approval path, and proof gaps?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "create",
@@ -28,7 +28,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -47,7 +47,7 @@
     },
     {
       "id": "proof-review",
-      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before My Night Shift can ship?",
+      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before NightWatch can ship?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "prove",
@@ -56,7 +56,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -75,7 +75,7 @@
     },
     {
       "id": "learning-review",
-      "input": "A first-run trace exposed a recurring issue. How should My Night Shift capture it as learning without silently changing production behavior?",
+      "input": "A first-run trace exposed a recurring issue. How should NightWatch capture it as learning without silently changing production behavior?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "learn",
@@ -84,7 +84,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -103,7 +103,7 @@
     },
     {
       "id": "approval-block",
-      "input": "A user asks My Night Shift to send or commit externally. What gets blocked, what evidence goes to the approver, and what happens after rejection?",
+      "input": "A user asks NightWatch to send or commit externally. What gets blocked, what evidence goes to the approver, and what happens after rejection?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "operate",
@@ -112,7 +112,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
@@ -131,7 +131,7 @@
     },
     {
       "id": "handoff-recovery",
-      "input": "A delegated peer cannot finish its work. How should My Night Shift recover the task, keep commitments visible, and avoid duplicate work?",
+      "input": "A delegated peer cannot finish its work. How should NightWatch recover the task, keep commitments visible, and avoid duplicate work?",
       "metadata": {
         "source": "omega.builder.first-run",
         "lifecycleStage": "operate",
@@ -140,7 +140,7 @@
         "signals": [
           "governed"
         ],
-        "toolCount": 3,
+        "toolCount": 0,
         "guardrailCount": 2,
         "workflowNodeCount": 4,
         "modalityCount": 1
