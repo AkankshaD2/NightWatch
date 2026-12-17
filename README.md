@@ -101,3 +101,6 @@ Sandbox: local, network none cannot be enforced on this host (no network confine
 - Operate: ready. Workflow/run trace receipt exists
 - Learn: ready. Learning signals remain supervised or explicitly disabled
 - Ship: needs_review. Development release record exists and production promotion remains gated
+
+## Project Status
+NightWatch development is in progress.
