@@ -1,0 +1,22 @@
+.omega/*
+!.omega/first-run.json
+!.omega/first-run-evidence.json
+!.omega/framework/
+node_modules/
+dist/
+.env
+
+# Omega private runtime data
+.omega/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.sqlite
+*.db
+
+# Dependencies and build output
+node_modules/
+dist/
