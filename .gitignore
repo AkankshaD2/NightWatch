@@ -4,6 +4,7 @@
 !.omega/framework/
 node_modules/
 dist/
+.nightwatch/
 .env
 
 # Omega private runtime data
