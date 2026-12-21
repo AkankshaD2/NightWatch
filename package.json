@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "tsx quickstart.ts",
-    "test": "tsx --test tests/schemas.test.ts",
+    "test": "tsx --test tests/schemas.test.ts tests/nightwatch.test.ts tests/workflow.test.ts",
     "typecheck": "tsc --noEmit",
     "validate": "omega validate --spec omega.agent.json --json",
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
-    "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
+    "framework": "omega framework check .omega/framework/my-night-shift/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "prepack": "npm run check:scaffold"
   },
