@@ -1,4 +1,4 @@
-import { basename, isAbsolute, resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { runProcess } from "./process.js";
 import { isOpenSonarIssue, SonarApiError } from "./sonarqube.js";
 import type { SonarAnalysis, SonarCloudClient, SonarQualityGateStatus } from "./sonarqube.js";
@@ -116,7 +116,7 @@ export class LocalTestSuiteRunner implements TestSuiteRunner {
         !Number.isSafeInteger(plan.timeoutMs ?? this.defaultTimeoutMs) || (plan.timeoutMs ?? this.defaultTimeoutMs) < 1) {
       return { status: "invalid_plan", exitCode: null, durationMs: 0 };
     }
-    const cwd = isAbsolute(checkoutPath) ? resolve(checkoutPath) : resolve(checkoutPath);
+    const cwd = resolve(checkoutPath);
     const result = await runProcess(plan.command, plan.args, {
       cwd,
       timeoutMs: plan.timeoutMs ?? this.defaultTimeoutMs,
