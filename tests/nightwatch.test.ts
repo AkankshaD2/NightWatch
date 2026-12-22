@@ -1,7 +1,6 @@
 
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -1004,5 +1003,164 @@ test("evidence journal drops unapproved fields and refuses reports without evide
     assert.match(report, /original issue=unknown/);
     assert.match(report, /checkout=dirty/);
     assert.match(report, /verified=false/);
+  });
+});
+
+import { monitorOnce } from "../src/monitor.js";
+
+test("monitor records a Sonar snapshot and detects changes across scans", async () => {
+  await withTempDirectory(async (directory) => {
+    let issueCount = 1;
+
+    const sonar = {
+      fetchProjectFindings: async () => ({
+        projectKey: "AkankshaD2_NightWatch",
+        issues: Array.from({ length: issueCount }, (_, index) => ({
+          key: `issue-${index}`,
+          type: "BUG",
+          status: "OPEN",
+          severity: "MAJOR"
+        })),
+        hotspots: []
+      }),
+      fetchLatestAnalysis: async () => ({
+        key: "analysis-1",
+        date: "2026-12-22T13:26:32+0000"
+      }),
+      fetchQualityGate: async () => ({ status: "OK" })
+    };
+
+    const journal = join(directory, "monitor.jsonl");
+
+    const first = await monitorOnce(sonar as never, journal);
+    assert.equal(first.status, "success");
+    assert.equal(first.snapshot?.issues, 1);
+    assert.equal(first.snapshot?.openIssues, 1);
+
+    issueCount = 2;
+    const second = await monitorOnce(sonar as never, journal);
+
+    assert.equal(second.status, "success");
+    assert.equal(second.changes?.issues, 1);
+    assert.equal(second.changes?.openIssues, 1);
+
+    const lines = (await readFile(journal, "utf8"))
+      .trim()
+      .split("\n");
+
+    assert.equal(lines.length, 2);
+  });
+});
+
+test("monitor records failed Sonar scans without fabricating a snapshot", async () => {
+  await withTempDirectory(async (directory) => {
+    const sonar = {
+      fetchProjectFindings: async () => {
+        throw new Error("Sonar unavailable");
+      },
+      fetchLatestAnalysis: async () => null,
+      fetchQualityGate: async () => ({ status: "OK" })
+    };
+
+    const journal = join(directory, "monitor.jsonl");
+    const result = await monitorOnce(sonar as never, journal);
+
+    assert.equal(result.status, "failed");
+    assert.match(result.error ?? "", /Sonar unavailable/);
+    assert.equal(result.snapshot, undefined);
+
+    const saved = JSON.parse(await readFile(journal, "utf8")) as {
+      status: string;
+    };
+    assert.equal(saved.status, "failed");
+  });
+});
+ import {
+  loadMonitorSession,
+  saveMonitorSession
+} from "../src/monitor.js";
+
+test("monitor session state survives save and reload", async () => {
+  await withTempDirectory(async (directory) => {
+    const path = join(directory, "monitor-session.json");
+
+    const session = {
+      schemaVersion: 1 as const,
+      sessionId: "test-session-1",
+      startedAt: "2026-12-22T14:00:00.000Z",
+      scheduledEndAt: "2026-12-22T20:00:00.000Z",
+      status: "running" as const,
+      lastHeartbeatAt: "2026-12-22T14:10:00.000Z"
+    };
+
+    await saveMonitorSession(path, session);
+
+    const restored = await loadMonitorSession(path);
+
+    assert.deepEqual(restored, session);
+  });
+});
+
+test("monitor session loader rejects malformed state", async () => {
+  await withTempDirectory(async (directory) => {
+    const path = join(directory, "monitor-session.json");
+
+    await writeFile(path, JSON.stringify({
+      schemaVersion: 1,
+      sessionId: "broken"
+    }));
+
+    await assert.rejects(
+      loadMonitorSession(path),
+      /Invalid monitor session state/
+    );
+  });
+});
+import { runMonitoringSession } from "../src/monitor.js";
+
+test("monitor resumes an existing session without resetting its deadline", async () => {
+  await withTempDirectory(async (directory) => {
+    const journal = join(directory, "monitor.jsonl");
+    const sessionPath = join(directory, "monitor-session.json");
+
+    const originalSession = {
+      schemaVersion: 1 as const,
+      sessionId: "recovery-test-session",
+      startedAt: new Date(Date.now() - 60_000).toISOString(),
+      scheduledEndAt: new Date(Date.now() + 250).toISOString(),
+      status: "running" as const,
+      lastHeartbeatAt: new Date(Date.now() - 30_000).toISOString()
+    };
+
+    await saveMonitorSession(sessionPath, originalSession);
+
+    let scans = 0;
+    const sonar = {
+      fetchProjectFindings: async () => {
+        scans += 1;
+        return {
+          projectKey: "AkankshaD2_NightWatch",
+          issues: [],
+          hotspots: []
+        };
+      },
+      fetchLatestAnalysis: async () => ({
+        key: "recovery-analysis",
+        date: new Date().toISOString()
+      }),
+      fetchQualityGate: async () => ({ status: "OK" })
+    };
+
+    const restored = await runMonitoringSession(
+      sonar as never,
+      journal,
+      { sessionPath, intervalMs: 50 }
+    );
+
+    assert.equal(restored.sessionId, originalSession.sessionId);
+    assert.equal(restored.startedAt, originalSession.startedAt);
+    assert.equal(restored.scheduledEndAt, originalSession.scheduledEndAt);
+    assert.ok(scans >= 1);
+    assert.equal(restored.status, "completed");
   });
 });

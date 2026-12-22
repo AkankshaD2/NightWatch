@@ -12,6 +12,7 @@ import {
   runtimeDirectory
 } from "./runtime.js";
 import { SonarCloudClient } from "./sonarqube.js";
+import { runMonitoringSession } from "./monitor.js";
 import { TirionWorker } from "./tirion-worker.js";
 import type { TestPlan } from "./verification.js";
 import { GitCheckoutStateReader, QualityVerifier } from "./verification.js";
@@ -26,6 +27,7 @@ Commands:
   reconcile TASK_ID --worker-stopped
   requeue TASK_ID --confirm-no-side-effects
   report
+  monitor
 
 The run command discovers only actual SonarCloud findings. Tirion runs only after explicit Omega approval and positive verification of an OpenAI Codex OAuth profile; API-key routes are refused. Use a clean feature-branch checkout. PR creation is disabled.
 `;
@@ -474,6 +476,45 @@ async function reportCommand(
   console.log(JSON.stringify({ reportPath }));
 }
 
+async function monitorCommand(once: boolean): Promise<void> {
+  const stateDirectory = runtimeDirectory(process.cwd());
+  const sonar = new SonarCloudClient({
+    projectKey: "AkankshaD2_NightWatch",
+    organization: PROJECT.organization,
+    baseUrl: SONAR_CLOUD_API
+  });
+
+  const journalPath = join(stateDirectory, "monitor.jsonl");
+
+  console.log(JSON.stringify({
+    event: "monitor_started",
+    projectKey: "AkankshaD2_NightWatch",
+    branch: "main",
+    mode: once ? "once" : "six-hour",
+    durationHours: once ? 0 : 6,
+    intervalMinutes: 10,
+    journalPath
+  }));
+
+  if (once) {
+    const { monitorOnce } = await import("./monitor.js");
+    const record = await monitorOnce(sonar, journalPath);
+    console.log(JSON.stringify(record));
+    return;
+  }
+
+await runMonitoringSession(sonar, journalPath, {
+  durationMs: 6 * 60 * 60 * 1000,
+  intervalMs: 10 * 60 * 1000,
+  sessionPath: join(stateDirectory, "monitor-session.json"),
+  onRecord: (record) => console.log(JSON.stringify(record))
+});
+  console.log(JSON.stringify({
+    event: "monitor_completed",
+    projectKey: "AkankshaD2_NightWatch",
+    journalPath
+  }));
+}
 export async function runCli(
   arguments_: readonly string[] = process.argv.slice(2)
 ): Promise<void> {
@@ -553,6 +594,17 @@ export async function runCli(
         );
         return;
 
+      case "monitor": {
+        if (parsed.positionals.length > 0) {
+          throw new Error("monitor takes no positional arguments");
+        }
+
+        assertKnownOptions(parsed.flags, ["once"]);
+        const once = hasFlag(parsed.flags, "once");
+
+        await monitorCommand(once);
+        return;
+      }
       case "report":
         if (parsed.positionals.length > 0) {
           throw new Error("report takes options only");
