@@ -1,109 +1,182 @@
 # 🌙 NightWatch
 
-### Let the agent work. Let evidence decide.
+<h3 align="center">LET THE AGENT WORK. LET EVIDENCE DECIDE.</h3>
 
-**What if an AI agent could maintain your codebase overnight — without being trusted blindly?**
+<p align="center">
+  <strong>Your codebase never sleeps. Your AI agent shouldn't work without guardrails.</strong>
+</p>
 
-Meet **NightWatch**: a safety-first repository maintenance agent that takes eligible SonarQube findings through a controlled repair workflow, with human approval and independent verification built in.
+<p align="center">
+  An AI-powered repository maintenance pilot combining <strong>Future AGI Omega</strong>, <strong>SonarQube Cloud</strong>, and <strong>Tirion</strong> to explore safer, human-approved code repair.
+</p>
 
-It doesn't just ask an AI to fix code and hope for the best.
-
-It checks what is allowed, asks before acting, records what happened, and refuses to call a repair successful without evidence.
+<p align="center">
+  <a href="https://github.com/AkankshaD2/NightWatch">GitHub Repository</a>
+  ·
+  <a href="NIGHTWATCH.md">Operations Guide</a>
+  ·
+  <a href="RUN_LOG.md">Validation Run Log</a>
+</p>
 
 ---
 
-## ⚡ The idea
+## ⚡ The problem
 
-A code-quality issue appears in your repository.
+AI can write code. But should an AI agent be allowed to change your repository, decide its own work is correct, and move on without proof?
 
-Normally, someone has to investigate it, make a change, run tests, inspect the analysis, and decide whether the fix is safe.
+A responsible code repair needs more than a successful-looking response. It needs to establish:
 
-NightWatch explores how an AI-powered workflow can help with that process — while keeping the important decisions under control.
+- Is the issue eligible for automated repair?
+- Has a human authorized the change?
+- Did the worker stay within its boundaries?
+- Did the tests pass?
+- Does fresh analysis confirm the result?
+- Can we prove that the original issue was resolved?
 
-<escape>
-SonarQube finding
-       ↓
-   Policy check
-       ↓
- Human approval
-       ↓
-  Tirion worker
-       ↓
- Independent verification
-       ↓
- VERIFIED ✓  or  NEEDS RECONCILIATION
-</escape>
+**A code change is an attempt. Evidence is proof.**
 
-**No blind fixes. No silent failures. No fake success.**
+## 🌌 Meet NightWatch
 
-## 🛡️ What makes NightWatch different?
+NightWatch is a safety-first repository maintenance agent built around one principle:
 
-<escape>
-🔍  SELECTIVE, NOT RECKLESS
-</escape>
+> Never confuse autonomous execution with autonomous trust.
 
-Only explicitly eligible findings can enter the repair workflow. Security findings are excluded, and reliability findings are denied by default.
+It connects issue discovery, policy enforcement, human approval, controlled worker execution, and independent verification into one durable workflow.
 
-<escape>
-🙋  HUMAN IN CONTROL
-</escape>
+Instead of optimizing for the number of changes an agent makes, NightWatch prioritizes the quality of the decisions it makes.
 
-An approval checkpoint stands between issue discovery and repair execution.
-
-<escape>
-🧠  BUILT TO RECOVER
-</escape>
-
-Omega checkpoints and a persistent task ledger help the workflow preserve task state and avoid blindly repeating delegated work.
-
-<escape>
-🧪  PROVE THE FIX
-</escape>
-
-Passing tests alone isn't enough. NightWatch also requires fresh SonarQube evidence and applicable Quality Gate checks.
-
-<escape>
-🚫  FAIL CLOSED
-</escape>
-
-If evidence is missing, stale, unknown, or inconsistent, the task does not become verified.
-
-## 🔄 Under the hood
+## 🎯 The NightWatch workflow
 
 ```mermaid
 flowchart TD
-    A["🔍 SonarQube Cloud"] --> B["Policy & Eligibility"]
-    B --> C{"Allowed?"}
-    C -->|No| D["Rejected"]
-    C -->|Yes| E["Omega Workflow"]
+    A["🌐 SonarQube Cloud<br/>Discover an issue"] --> B["🛡️ Policy Engine<br/>Check eligibility"]
+    B --> C{"Eligible?"}
+    C -->|No| X["⛔ Reject safely"]
+    C -->|Yes| D["📋 Task Ledger<br/>Create durable task"]
+    D --> E["🧠 Omega Workflow<br/>Persist execution state"]
     E --> F["🙋 Human Approval"]
-    F -->|Approved| G["⚙️ Tirion Worker"]
-    G --> H["🧪 Verification"]
-    H --> I{"Evidence complete?"}
-    I -->|Yes| J["✅ Verified"]
-    I -->|No| K["⚠️ Needs Reconciliation"]
+    F -->|Not approved| W["⏸️ Wait"]
+    F -->|Approved| G["⚙️ Tirion Worker<br/>Attempt repair"]
+    G --> H["🔬 Independent Verification"]
+    H --> I{"All required evidence present?"}
+    I -->|Yes| J["✅ VERIFIED"]
+    I -->|No| K["⚠️ NEEDS RECONCILIATION"]
 ```
 
-### The technology behind it
+### Six stages. One rule: prove it.
 
-| Technology | Role |
+| Stage | What happens |
 |---|---|
-| Future AGI Omega | Workflow orchestration and durable checkpoints |
-| SonarQube Cloud | Code-quality issue discovery and analysis |
-| Tirion | Controlled repair execution |
-| TypeScript + Node.js | Runtime and integration logic |
+| **01 — Discover** | Retrieve issue information from SonarQube Cloud. |
+| **02 — Decide** | Apply strict project and issue eligibility policies. |
+| **03 — Authorize** | Pause for explicit human approval. |
+| **04 — Execute** | Delegate the approved repair attempt to Tirion. |
+| **05 — Verify** | Check tests, checkout state, fresh analysis, and Quality Gates. |
+| **06 — Report** | Record the outcome with sanitized evidence. |
 
-## 🧪 Try it locally
+## 🛡️ Safety isn't an afterthought
 
-**Requirements:** Node.js and npm.
+Many agent demos focus on what AI can do. NightWatch focuses on what AI should be allowed to do.
+
+### 🔒 Policy-first execution
+
+Only an exact, configured pilot issue can use the one-time exception. Security vulnerabilities and hotspots are excluded. Reliability findings are denied by default.
+
+### 🙋 Human-in-the-loop approval
+
+A human approval checkpoint stands between discovery and repair execution. Finding an issue does not automatically authorize changing code.
+
+### ⚙️ Guarded worker execution
+
+The Tirion wrapper checks the selected OAuth-based provider profile, applies execution constraints, uses structured results, and refuses unexpected interactive prompts.
+
+### 🧠 Durable workflow state
+
+Omega checkpoints and a persistent task ledger preserve execution state. Recovery paths avoid blindly repeating a delegated repair.
+
+### 🔬 Independent verification
+
+A task cannot be marked verified merely because the worker exits successfully. Required test and SonarQube evidence must also be established.
+
+### 🚫 Fail-closed by design
+
+Missing, stale, unknown, unavailable, or mismatched evidence does not count as success. An unresolved task stays unresolved.
+
+## 🔬 What does "verified" actually mean?
+
+NightWatch applies multiple checks before accepting a repair:
+
+| Verification gate | Required evidence |
+|---|---|
+| Target tests | Configured tests pass |
+| Checkout integrity | Expected branch and commit match |
+| Fresh analysis | Sonar analysis is newer than the baseline |
+| Revision integrity | Analysis revision matches the candidate commit |
+| Branch Quality Gate | Computed status is `OK` |
+| Original issue | Explicitly resolved as `FIXED` |
+| PR Quality Gate | `OK`, when a PR key is supplied |
+
+Unknown is not success. Passing tests is not proof of issue resolution. A worker's success message is not independent verification.
+
+## 🧰 Built with
+
+| Technology | Purpose |
+|---|---|
+| **Future AGI Omega** | Durable workflow orchestration and checkpoints |
+| **SonarQube Cloud** | Code-quality issue discovery and analysis |
+| **Tirion** | Controlled AI worker execution |
+| **TypeScript** | Runtime, policies, and integrations |
+| **Node.js** | Execution environment |
+
+## 🏗️ Architecture at a glance
+
+```text
+NightWatch/
+│
+├── src/
+│   ├── cli.ts              # Operator commands
+│   ├── config.ts           # Fixed pilot configuration
+│   ├── sonarqube.ts        # SonarQube Cloud integration
+│   ├── policy.ts           # Eligibility and safety rules
+│   ├── ledger.ts           # Persistent task state
+│   ├── workflow.ts         # Approval and execution workflow
+│   ├── runtime.ts          # Omega runtime and checkpoints
+│   ├── tirion-worker.ts    # Guarded worker integration
+│   ├── verification.ts     # Independent verification gates
+│   ├── evidence.ts         # Sanitized evidence and reports
+│   └── process.ts          # Process execution utilities
+│
+├── tests/                  # Offline automated tests
+├── scripts/                # Validation utilities
+├── .omega/                 # Omega framework configuration
+│
+├── NIGHTWATCH.md           # Pilot operations and safety guide
+├── RUN_LOG.md              # Recorded validation results
+├── README.md
+└── package.json
+```
+
+## 🚀 Run NightWatch locally
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AkankshaD2/NightWatch.git
 cd NightWatch
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-Run the offline validation suite:
+### 3. Run the validation suite
 
 ```bash
 npm test
@@ -112,62 +185,89 @@ npm run validate
 npm run framework
 ```
 
-The offline tests use Omega Echo for workflow execution and a fake Tirion worker. They validate workflow behavior and safeguards without performing a live repair.
+The offline workflow tests use Omega's Echo provider and a fake Tirion worker. They do not require live SonarQube credentials and do not perform a real AI repair.
 
-For pilot configuration and operator instructions, see [NIGHTWATCH.md](NIGHTWATCH.md).
+For actual pilot operation, prerequisites, approval, recovery, and verification instructions, read [NIGHTWATCH.md](NIGHTWATCH.md) first.
 
-## 📊 What has been validated?
+## 📊 Engineering validation
 
-| Validation | Recorded result |
-|---|---|
-| Automated tests | 24 passed |
-| TypeScript typecheck | Passed |
-| Omega validation | 0 issues |
-| Omega framework check | 0 errors, 0 warnings |
+*Recorded validation run · 21 December 2026*
 
-See [RUN_LOG.md](RUN_LOG.md) for the recorded validation run.
+| Check | Result |
+|---|---:|
+| Automated tests | **24 passed · 0 failed** |
+| TypeScript typecheck | **Passed** |
+| Omega validation | **0 issues** |
+| Omega framework check | **0 errors · 0 warnings** |
 
-## ⚠️ An honest project status
+These results validate the offline implementation and its tested safeguards. They are not evidence of a successful live repair.
 
-The real Quizify-AI pilot reached the Tirion execution stage, but the worker failed with exit code 1.
+See [RUN_LOG.md](RUN_LOG.md) for the full recorded run.
 
-NightWatch retained the task as `needs_reconciliation`. A fresh Sonar analysis and successful issue resolution were not established.
+## ⚠️ Real-world pilot status
 
-No successful real repair or pull request is claimed.
+**Transparency matters more than a perfect-looking dashboard.**
 
-**Why include this?** Because a trustworthy maintenance agent must know the difference between attempting a fix and proving one.
+NightWatch was exercised against a real Quizify-AI SonarQube Cloud issue.
 
-## 🧩 Current boundaries
+The workflow reached the Tirion execution stage, but the worker failed with exit code `1`.
+
+The task remains:
+
+```text
+workerStatus       = failed
+verificationPassed = false
+taskState          = needs_reconciliation
+```
+
+Fresh Sonar analysis was unavailable, and successful resolution of the original issue was not established.
+
+**No successful real repair or pull request is claimed.**
+
+This is an important distinction: the offline tests validate workflow behavior and safeguards, while the real pilot outcome remains unresolved.
+
+## 🧭 Current scope and limitations
+
+NightWatch is an intentionally narrow pilot, not yet a general-purpose autonomous maintenance platform.
 
 - One configured SonarQube Cloud project and one exact pilot issue.
-- No automatic commits, pushes, pull-request creation, or merging.
-- No demonstrated Linux crash-recovery pass.
-- No demonstrated PR Quality Gate verification or publication.
-- Windows worker execution does not provide enforced network isolation.
+- No automatic commits, pushes, PR creation, or merging.
+- Linux crash-recovery behavior is not yet validated.
+- PR Quality Gate verification and publication are not demonstrated.
+- The Windows worker environment does not enforce network isolation.
 
-## 📁 Explore the code
+See [NIGHTWATCH.md](NIGHTWATCH.md) for the complete operational boundaries.
 
-| File | What to discover |
-|---|---|
-| `src/policy.ts` | What NightWatch is allowed to touch |
-| `src/workflow.ts` | How the repair workflow is coordinated |
-| `src/ledger.ts` | How task state is tracked |
-| `src/tirion-worker.ts` | How the worker is invoked |
-| `src/verification.ts` | How success is established |
-| `src/evidence.ts` | How execution evidence is recorded |
+## 💡 What's next?
 
-## 🌌 The bigger vision
+The longer-term direction for NightWatch is to explore:
 
-NightWatch explores a different approach to AI-assisted software maintenance:
+- Safely expanding policy-driven issue eligibility.
+- Stronger isolated worker execution.
+- More complete crash-recovery validation.
+- End-to-end verification against fresh SonarQube analyses.
+- A broader repository maintenance workflow with explicit human control.
 
-**Autonomy should increase productivity, not remove accountability.**
+## 🌙 The philosophy
 
-The goal isn't an agent that changes the most code. It's an agent that knows when to act, when to stop, and what evidence it needs before claiming success.
+We don't need AI agents that simply make more changes.
+
+We need agents that understand boundaries, preserve accountability, and know when they cannot prove their work.
+
+**NightWatch doesn't just ask, "Can the agent fix it?"**
+
+**It asks, "Can we trust the evidence that says it did?"**
 
 ---
 
-**Built for the WeMakeDevs × Sonar × Future AGI Night Shift Hackathon.**
+<p align="center">
+  <strong>Built for the WeMakeDevs × Sonar × Future AGI Night Shift Hackathon.</strong>
+  <br/>
+  <sub>Autonomy with accountability. Automation with evidence.</sub>
+</p>
 
-[Repository](https://github.com/AkankshaD2/NightWatch) · [Operations Guide](NIGHTWATCH.md) · [Run Log](RUN_LOG.md)
+<p align="center">
+  <a href="https://github.com/AkankshaD2/NightWatch">Explore NightWatch on GitHub →</a>
+</p>
 
-Licensed under Apache 2.0.
+Licensed under the [Apache License 2.0](LICENSE).
